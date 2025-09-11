@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>Banco Caixa Web</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div id="login" class="card">
+      <h2>🔐 Login</h2>
+      <input type="text" id="cpf" placeholder="CPF" />
+      <input type="password" id="senha" placeholder="Senha" />
+      <button onclick="login()">Entrar</button>
+      <p>Não tem conta? <a href="#" onclick="mostrarCadastro()">Cadastre-se</a></p>
+    </div>
+
+    <div id="cadastro" class="card" style="display:none;">
+      <h2>📝 Cadastro</h2>
+      <input type="text" id="nomeCadastro" placeholder="Nome" />
+      <input type="text" id="cpfCadastro" placeholder="CPF" />
+      <input type="password" id="senhaCadastro" placeholder="Senha" />
+      <select id="tipoCadastro">
+        <option value="comum">Comum</option>
+        <option value="vip">VIP</option>
+      </select>
+      <button onclick="cadastrar()">Criar Conta</button>
+      <p><a href="#" onclick="mostrarLogin()">Voltar ao login</a></p>
+    </div>
+
+    <div id="app" style="display:none;" class="card">
+      <h1>💳 Banco Caixa Web</h1>
+      <div class="perfil">
+        <img src="https://i.imgur.com/0y0y0y0.png" alt="Avatar" class="avatar" />
+        <p id="cliente-info"></p>
+      </div>
+
+      <p>Saldo atual: <span id="saldo">R$ 0,00</span></p>
+
+      <input type="number" id="valor" placeholder="Digite o valor" />
+      <button onclick="depositar()">Depositar</button>
+      <button onclick="sacar()">Sacar</button>
+
+      <h3>Transferência</h3>
+      <input type="text" id="cpfDestino" placeholder="CPF do destinatário" />
+      <button onclick="transferir()">Transferir</button>
+
+      <button onclick="exportarPDF()">📄 Exportar Extrato</button>
+
+      <div id="mensagem" class="mensagem"></div>
+
+      <h2>📜 Histórico</h2>
+      <ul id="historico"></ul>
+
+      <h2>📈 Gráfico de Saldo</h2>
+      <canvas id="graficoSaldo" width="300" height="150"></canvas>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf"></script>
+  <script src="script.js"></script>
+</body>
+</html>
